@@ -7,7 +7,7 @@
 | Key | Value |
 |-----|-------|
 | **Plugin Name** | Astra Theme Visual Hooks |
-| **Version** | 1.1.1 |
+| **Version** | 1.1.2 |
 | **Text Domain** | astra-theme-visual-hooks |
 | **Main File** | `astra-theme-visual-hooks.php` |
 | **PHP Files** | 2 |

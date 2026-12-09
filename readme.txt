@@ -2,8 +2,8 @@
 Contributors: pratikchaskar
 Tags: theme hooks
 Requires at least: 4.4
-Tested up to: 7.1
-Stable tag: 1.1.1
+Tested up to: 7.2
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,12 @@ e.g.
 1. Display hooks on frontend of your site.
 
 == Changelog ==
+
+= 1.1.2 =
+* Improvement: Compatibility with WordPress 7.2.
+* Fix: The astra_content_top and astra_content_bottom hook labels appeared as narrow, clipped columns beside the content.
+* Fix: Hook labels stayed stuck over the page content when the Astra Pro sticky header was active.
+* Fix: Invalid HTML caused by hook labels printed inside the head tag. They now show at the top of the page body.
 
 = 1.1.1 =
 * Fix: Updated Readme file.
