@@ -14,6 +14,14 @@ class Astra_Theme_Visual_Hooks {
 	 */
 	private $astra_hooks = array();
 
+	/**
+	 * Hooks fired before the <body> tag, in the order they fired.
+	 *
+	 * @since  1.1.2
+	 * @var array
+	 */
+	private $head_hooks_fired = array();
+
 	public static function instance() {
 		
 		if ( ! isset( self::$_instance ) ) {
@@ -294,6 +302,22 @@ class Astra_Theme_Visual_Hooks {
 		    color: #b1b1b1;
 		}
 
+		/* astra_content_top / astra_content_bottom are printed inside a flex container: give each label its own full-width row. */
+		.site-content > .ast-container {
+		    flex-wrap: wrap;
+		}
+
+		.site-content > .ast-container > .astra-hook {
+		    flex: 0 0 auto;
+		    width: calc(100% - 20px);
+		    box-sizing: border-box;
+		}
+
+		/* Astra Pro sticky header prints a second, fixed copy of the header: keep the labels out of it so they do not overlay the page. */
+		#ast-fixed-header .astra-hook {
+		    display: none;
+		}
+
 		';
 
 		wp_add_inline_style( 'astra-theme-css', $css );
@@ -305,6 +329,14 @@ class Astra_Theme_Visual_Hooks {
 
 			$hooks =  isset( $hooks_info[ 'hooks' ] ) ? $hooks_info[ 'hooks' ] : array();
 
+			// Labels are block elements and are not allowed before <html> or inside <head>, print them at the top of <body> instead.
+			if ( 'head' === $section ) {
+				foreach ( $hooks as $hook => $hook_details ) {
+					add_action( $hook, array( $this, 'record_head_hook' ) );
+				}
+				continue;
+			}
+
 			foreach ( $hooks as $hook => $hook_details ) {
 
 				add_action( $hook, function() use ( $hook, $hook_details ) {
@@ -314,6 +346,33 @@ class Astra_Theme_Visual_Hooks {
 			}
 			
 		}
+
+		add_action( 'astra_body_top', array( $this, 'display_head_hooks' ), 9 );
+	}
+
+	/**
+	 * Remember a hook fired before the <body> tag so its label can be printed later.
+	 *
+	 * @since  1.1.2
+	 * @return void
+	 */
+	public function record_head_hook() {
+		$this->head_hooks_fired[] = current_action();
+	}
+
+	/**
+	 * Print the labels of the hooks fired before <html> and inside <head> at the top of <body>.
+	 *
+	 * @since  1.1.2
+	 * @return void
+	 */
+	public function display_head_hooks() {
+
+		foreach ( $this->head_hooks_fired as $hook ) {
+			echo "<div class='astra-hook astra-hook-" . esc_attr( $hook ) . "'>" . esc_html( $hook ) . "</div>";
+		}
+
+		$this->head_hooks_fired = array();
 	}
 
 }
