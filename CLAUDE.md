@@ -4,7 +4,7 @@
 
 Astra Theme Visual Hooks is a WordPress plugin by Brainstorm Force. Display all hook locations in the Astra theme.
 
-- **Version:** 1.1.1
+- **Version:** 1.1.2
 - **Text Domain:** astra-theme-visual-hooks
 - **Main File:** astra-theme-visual-hooks.php
 - **Requires:** WordPress, PHP 5.6+
